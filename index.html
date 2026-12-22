@@ -1,1 +1,243 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>آزمون آنلاین کارآفرینی - فصل سوم</title>
+  <style>
+    body {
+      font-family: Tahoma, 'Vazir', sans-serif;
+      background-color: #f4f6f9;
+      color: #333;
+      margin: 0;
+      padding: 15px;
+      line-height: 1.6;
+    }
+    .container {
+      max-width: 800px;
+      margin: auto;
+      background: #fff;
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    }
+    .header {
+      text-align: center;
+      border-bottom: 2px solid #e9ecef;
+      padding-bottom: 15px;
+      margin-bottom: 20px;
+    }
+    .header h2 { margin: 0 0 8px 0; color: #1a365d; font-size: 1.3rem; }
+    .header p { margin: 4px 0; font-size: 0.9rem; color: #666; }
+    .student-info {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 15px;
+      margin-bottom: 25px;
+      background: #f8fafc;
+      padding: 15px;
+      border-radius: 8px;
+      border: 1px solid #e2e8f0;
+    }
+    .student-info input {
+      padding: 10px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      font-size: 0.95rem;
+    }
+    .timer {
+      position: sticky;
+      top: 10px;
+      background: #ef4444;
+      color: #fff;
+      padding: 8px 15px;
+      border-radius: 20px;
+      display: inline-block;
+      font-weight: bold;
+      font-size: 0.95rem;
+      margin-bottom: 20px;
+      z-index: 10;
+    }
+    .q-card {
+      margin-bottom: 25px;
+      padding: 15px;
+      border-radius: 8px;
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      transition: all 0.2s;
+    }
+    .q-card:hover { border-color: #3b82f6; }
+    .q-title { font-weight: bold; margin-bottom: 12px; font-size: 1rem; color: #0f172a; }
+    .option {
+      display: block;
+      margin: 8px 0;
+      padding: 8px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      transition: background 0.2s;
+    }
+    .option:hover { background: #e0f2fe; }
+    .option input { margin-left: 10px; }
+    .btn-submit {
+      display: block;
+      width: 100%;
+      padding: 14px;
+      background: #10b981;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-size: 1.1rem;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    .btn-submit:hover { background: #059669; }
+    #result-box {
+      display: none;
+      padding: 20px;
+      text-align: center;
+      background: #ecfdf5;
+      border: 2px dashed #10b981;
+      border-radius: 10px;
+      margin-top: 25px;
+    }
+    .copy-btn {
+      background: #2563eb;
+      color: #fff;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 6px;
+      cursor: pointer;
+      margin-top: 10px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
 
+<div class="container">
+  <div class="header">
+    <h2>آزمون تستی کارآفرینی (فصل سوم)</h2>
+    <p>دانشکده فنی و حرفه‌ای شهید باهنر شیراز | مدرس: مهندس رحیم خورشیدی</p>
+    <div class="timer" id="timer">زمان باقی‌مانده: ۲۵:۰۰</div>
+  </div>
+
+  <div class="student-info">
+    <input type="text" id="stu-name" placeholder="نام و نام خانوادگی" required>
+    <input type="text" id="stu-id" placeholder="شماره دانشجویی" required>
+  </div>
+
+  <form id="quiz-form">
+    <div id="questions-list"></div>
+    <button type="button" class="btn-submit" onclick="submitQuiz()">ثبت و پایان آزمون</button>
+  </form>
+
+  <div id="result-box">
+    <h3 id="score-text"></h3>
+    <p>کد تایید و کارنامه متنی شما جهت ارسال به استاد در بله آماده است:</p>
+    <textarea id="result-summary" style="width: 100%; height: 90px; text-align: left; direction: ltr; font-family: monospace;"></textarea><br>
+    <button class="copy-btn" onclick="copyResult()">📋 کپی متن نتیجه برای بله</button>
+  </div>
+</div>
+
+<script>
+const quizData = [
+  { q: "۱. کدام معیار، از معیارهای کیفی اصلی در تعریف و شناسایی بنگاه‌های کوچک و متوسط (SME) محسوب می‌شود؟", a: ["میزان سرمایه در گردش", "شیوه مدیریت و استقلال در تصمیم‌گیری", "تعداد کارکنان فعال", "حجم فروش سالانه"], correct: 1 },
+  { q: "۲. وجه تمایز اصلی «کسب‌وکارهای فراملیتی (Transnational)» از «کسب‌وکارهای چندملیتی (Multinational)» چیست؟", a: ["وابستگی کامل شعب به تصمیمات دفتر مرکزی", "تمرکز منابع صرفاً در کشور مبدأ", "یکپارچگی جهانی همراه با پاسخگویی منعطف به نیازهای محلی", "فعالیت صرفاً در حوزه خدمات و بازرگانی"], correct: 2 },
+  { q: "۳. کدام ویژگی از مزایای ساختاری بنگاه‌های کوچک در مقایسه با سازمان‌های بزرگ به شمار می‌رود؟", a: ["قدرت مالی بالا در تأمین تجهیزات سنگین", "بهره‌مندی نامحدود از صرفه‌جویی ناشی از مقیاس", "انعطاف‌پذیری و سرعت عمل در انطباق با تغییرات بازار", "توانایی انحصاری در اثرگذاری بر قیمت‌های بازار"], correct: 2 },
+  { q: "۴. بر اساس چرخه عمر کسب‌وکار، بحران اصلی در مرحله «رشد (Growth)» معمولاً ناشی از کدام عامل است؟", a: ["عدم پذیرش اولیه محصول توسط مشتری", "نیاز شدید به نقدینگی و بحران ساختار مدیریتی", "کاهش شدید سودآوری و اشباع بازار", "عدم وجود هرگونه رقیب در بازار"], correct: 1 },
+  { q: "۵. در سازمان‌های کارآفرینانه در مقایسه با سازمان‌های سنتی و بوروکراتیک، تمرکز اصلی بر کدام مؤلفه است؟", a: ["سلسله‌مراتب عمودی و کنترل مستقیم", "تفویض اختیار، انعطاف‌پذیری و تعهد درونی", "اجرای خط‌به‌خط دستورالعمل‌های اداری", "اجتناب مطلق از هرگونه ریسک‌پذیری"], correct: 1 },
+  { q: "۶. کدام مورد نمونه‌ای از «کنترل قبل از عملیات (پیش‌نگر / ورودی)» در یک کسب‌وکار فنی یا تولیدی است؟", a: ["بررسی کیفیت مواد اولیه و صلاحیت‌سنجی نیروها پیش از آغاز کار", "نظارت مستمر بر روند مونتاژ قطعات در خط تولید", "سنجش رضایت مشتریان پس از تحویل نهایی محصول", "تحلیل گزارش‌های سالانه مالی و مقایسه آن با بودجه"], correct: 0 },
+  { q: "۷. تکنیک «بازخورد عملکردی به خود» در خودمدیریتی کارآفرینان بر چه پایه‌ای استوار است؟", a: ["انتظار برای دریافت ارزیابی سالانه از سوی مدیران بالادست", "مقایسه مستمر نتایج واقعی عملکرد فردی با اهداف تعیین‌شده", "نادیده گرفتن کاستی‌ها و تمرکز صرف بر پاداش‌های مالی", "ارجاع تمامی خطاهای اجرایی به پرسنل زیردست"], correct: 1 },
+  { q: "۸. مدیر پروژه‌ای که با تغییر نقشه فنی و تجهیزات، احتمال بروز حادثه برق‌گرفتگی را در کارگاه به صفر می‌رساند، از کدام راهبرد مدیریت ریسک استفاده کرده است؟", a: ["پذیرش ریسک (Retention)", "انتقال ریسک (Transfer)", "اجتناب از ریسک (Avoidance)", "تقلیل یا کاهش ریسک (Mitigation)"], correct: 2 },
+  { q: "۹. مسئولیت مدنی و قانونی شرکا در «شرکت‌های با مسئولیت محدود» در قبال دیون و بدهی‌های شرکت چگونه است؟", a: ["به نسبت سهم‌الشرکه و فراتر از آن با تمام دارایی شخصی", "هر یک از شرکا مسئول پرداخت تمام بدهی‌ها به صورت تضامنی هستند", "مسئولیت هر شریک تنها به میزان سرمایه‌ای است که به شرکت آورده است", "نامحدود و تضامنی بر عهده شخص مدیرعامل است"], correct: 2 },
+  { q: "۱۰. ذکر نام شریک در عنوان و تابلو «شرکت‌های تضامنی» حامل چه پیامد حقوقی و قانونی است؟", a: ["مسئولیت وی را به اندازه سهم سرمایه‌اش محدود می‌کند", "موجب تبدیل شرکت تضامنی به شرکت با مسئولیت محدود می‌شود", "نشان‌دهنده مسئولیت تضامنی و پاسخگویی با تمام دارایی شخصی در برابر دیون است", "شریک نام‌برده را از پرداخت هرگونه بدهی و مالیات معاف می‌کند"], correct: 2 },
+  { q: "۱۱. در کدام یک از انواع شرکت‌های تجاری، سرمایه شرکا الزاماً به «سهام با ارزش اسمی برابر» تجزیه می‌شود؟", a: ["شرکت‌های تضامنی و نسبی", "شرکت‌های سهامی عام و سهامی خاص", "شرکت با مسئولیت محدود و تعاونی مصرف", "شرکت مختلط غیرسهامی"], correct: 1 },
+  { q: "۱۲. حداقل تعداد سهامداران لازم برای تشکیل و ثبت قانونی «شرکت سهامی خاص» چند نفر است؟", a: ["۲ نفر", "۳ نفر", "۵ نفر", "۷ نفر"], correct: 1 },
+  { q: "۱۳. «پروانه اختراع (Patent)» اعطای چه نوع حقی به مخترع برای مدت معین و قانونی است؟", a: ["حق استفاده عمومی بدون پرداخت حق امتیاز", "حق انحصاری ساخت، استفاده، فروش یا واگذاری اختراع", "مصونیت کامل حقوقی و مالیاتی در تمام امور بازرگانی", "حق واگذاری بدون اجازه ابداعات به بخش دولتی"], correct: 1 },
+  { q: "۱۴. کدام یک از شرایط زیر برای ثبت قانونی یک «علامت تجاری (Trademark)» الزامی است؟", a: ["طولانی بودن و استفاده از اصطلاحات عام صنعتی", "شباهت نزدیک و تقلید از برندهای معتبر بین‌المللی", "متمایز بودن، اصالت و فریبنده نبودن برای خریدار و مصرف‌کننده", "استفاده اختصاصی از نام مکان‌های عام جغرافیایی"], correct: 2 },
+  { q: "۱۵. قلمرو و هدف اصلی قانون «حق مؤلف (کپی‌رایت)» چیست؟", a: ["محافظت از اختراعات صنعتی، فرمول‌ها و خطوط تولید", "حمایت قانونی از پدیدآورندگان آثار اصیل ادبی، هنری، علمی و نرم‌افزارها", "ثبت انحصاری نام و نشان تجاری شرکت‌ها", "اعطای انحصار تولید ابزارها و تجهیزات الکترونیکی"], correct: 1 },
+  { q: "۱۶. کنوانسیون بین‌المللی «برن (Berne Convention)» عمدتاً معطوف به حفاظت از کدام حوزه از مالکیت فکری است؟", a: ["اختراعات صنعتی و ثبت طرح‌های صنعتی", "آثار ادبی، هنری، کتاب‌ها و محصولات چندرسانه‌ای", "اسرار تجاری و نام دامنه‌های اینترنتی", "حقوق انحصاری نشان‌های جغرافیایی کالاها"], correct: 1 },
+  { q: "۱۷. مرجع اصلی جهانی وابسته به سازمان ملل برای سیاست‌گذاری و حمایت از مالکیت فکری کدام نهاد است؟", a: ["سازمان توسعه صنعتی ملل متحد (UNIDO)", "سازمان تجارت جهانی (WTO)", "سازمان جهانی مالکیت فکری (WIPO)", "سازمان آموزشی، علمی و فرهنگی ملل متحد (UNESCO)"], correct: 2 },
+  { q: "۱۸. به‌کارگیری اصول و استانداردهای «ارگونومی (مهندسی فاکتورهای انسانی)» در محیط کار به چه منظوری انجام می‌شود؟", a: ["تطابق بهینه محیط، ابزار و ماشین با ویژگی‌های جسمی و روانی انسان جهت افزایش بهره‌وری و سلامت", "افزایش بار کاری پرسنل بدون نیاز به تغییر چیدمان محیط کار", "تحمیل استانداردهای اداری سخت‌گیرانه برای کاهش زمان استراحت نیروها", "پیچیده‌تر کردن فرایندهای تولید صنعتی"], correct: 0 },
+  { q: "۱۹. اقدام کارآفرین برای عقد قرارداد بیمه حوادث و مسئولیت مدنی کارگاه، مصداق کدام راهبرد مدیریت ریسک است؟", a: ["پذیرش ریسک", "انتقال ریسک", "اجتناب از ریسک", "خودبیمه‌گری"], correct: 1 },
+  { q: "۲۰. کدام گزینه از مهم‌ترین «عوامل درونی» شکست زودهنگام در استارتاپ‌ها و کسب‌وکارهای نوپا است؟", a: ["نوسانات کلان ارزی و تورم بازار", "ناتوانی در مدیریت جریان نقدینگی و ضعف در بازاریابی و فروش", "تغییر ناگهانی قوانین تجاری و واردات کشور", "ورود رقبای قدرتمند خارجی به بازار"], correct: 1 }
+];
+
+// ساخت فرم سؤالات
+const listDiv = document.getElementById("questions-list");
+quizData.forEach((item, index) => {
+  const qBox = document.createElement("div");
+  qBox.className = "q-card";
+  let html = `<div class="q-title">${item.q}</div>`;
+  item.a.forEach((opt, optIndex) => {
+    html += `
+      <label class="option">
+        <input type="radio" name="q${index}" value="${optIndex}">
+        ${['الف', 'ب', 'ج', 'د'][optIndex]}) ${opt}
+      </label>
+    `;
+  });
+  qBox.innerHTML = html;
+  listDiv.appendChild(qBox);
+});
+
+// تایمر معکوس ۲۵ دقیقه
+let timeLeft = 25 * 60;
+const timerEl = document.getElementById("timer");
+const interval = setInterval(() => {
+  let m = Math.floor(timeLeft / 60);
+  let s = timeLeft % 60;
+  timerEl.innerText = `زمان باقی‌مانده: ${m < 10 ? '0' : ''}${m}:${s < 10 ? '0' : ''}${s}`;
+  timeLeft--;
+  if (timeLeft < 0) {
+    clearInterval(interval);
+    alert("زمان آزمون به پایان رسید!");
+    submitQuiz();
+  }
+}, 1000);
+
+// محاسبه نمره و صدور نتیجه
+function submitQuiz() {
+  const name = document.getElementById("stu-name").value.trim();
+  const id = document.getElementById("stu-id").value.trim();
+  if (!name || !id) {
+    alert("لطفاً نام و نام خانوادگی و شماره دانشجویی خود را وارد نمایید.");
+    return;
+  }
+  clearInterval(interval);
+
+  let score = 0;
+  let answersPattern = [];
+  quizData.forEach((item, index) => {
+    const selected = document.querySelector(`input[name="q${index}"]:checked`);
+    if (selected) {
+      const val = parseInt(selected.value);
+      answersPattern.push(val);
+      if (val === item.correct) score++;
+    } else {
+      answersPattern.push(-1); // بی‌پاسخ
+    }
+  });
+
+  document.getElementById("quiz-form").style.display = "none";
+  const resultBox = document.getElementById("result-box");
+  resultBox.style.display = "block";
+  document.getElementById("score-text").innerText = `نمره دانشجو: ${score} از ۲۰`;
+
+  // ساخت رشته هش/خلاصه برای جلوگیری از تقلب در گزارش بله
+  const token = btoa(`${name}|${id}|${score}|${answersPattern.join('')}`);
+  document.getElementById("result-summary").value = `نام: ${name}\nشماره دانشجویی: ${id}\nنمره: ${score}/20\nکد تایید: ${token}`;
+}
+
+function copyResult() {
+  const copyText = document.getElementById("result-summary");
+  copyText.select();
+  document.execCommand("copy");
+  alert("متن نتیجه کپی شد. اکنون می‌توانید آن را در بله برای استاد بفرستید.");
+}
+</script>
+
+</body>
+</html>
